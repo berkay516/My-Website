@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berkay Bilgin — Computer Engineer &amp; Backend Developer</title>
+  <meta
+    name="description"
+    content="Berkay Bilgin — Computer Engineer. Backend-focused developer working with Python, Node.js, Express.js, PostgreSQL, and Django."
+  />
+  <meta name="author" content="Berkay Bilgin" />
+  <meta name="theme-color" content="#0b1120" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Berkay Bilgin — Computer Engineer" />
+  <meta
+    property="og:description"
+    content="Backend-focused Computer Engineer portfolio featuring Python, Node.js, Express.js, PostgreSQL, and Django projects."
+  />
+
+  <!-- Inline SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2338bdf8' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%2338bdf8'%3EBB%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Prevent theme flash on load -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("portfolio-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="a11y.skip">İçeriğe geç</a>
+
+  <!-- Subtle engineering grid background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Header / Navbar -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Berkay Bilgin Ana Sayfa">
+        <span class="brand-mark" aria-hidden="true">BB</span>
+        <span class="brand-text">
+          <span class="brand-name">Berkay Bilgin</span>
+          <span class="brand-role" data-i18n="brand.role">Bilgisayar Mühendisi</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Ana navigasyon">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link" data-i18n="nav.about">Hakkımda</a></li>
+          <li><a href="#skills" class="nav-link" data-i18n="nav.skills">Yetenekler</a></li>
+          <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projeler</a></li>
+          <li><a href="#background" class="nav-link" data-i18n="nav.background">Eğitim &amp; Deneyim</a></li>
+          <li><a href="#contact" class="nav-link" data-i18n="nav.contact">İletişim</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          class="control-btn lang-btn"
+          id="lang-toggle"
+          aria-label="Dil değiştir"
+          title="TR / EN"
+        >
+          <span class="lang-option" data-lang-indicator="tr">TR</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-option" data-lang-indicator="en">EN</span>
+        </button>
+
+        <button
+          type="button"
+          class="control-btn icon-btn"
+          id="theme-toggle"
+          aria-label="Temayı değiştir"
+          title="Tema"
+        >
+          <!-- Sun icon (shown in dark mode to switch to light) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode to switch to dark) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="control-btn icon-btn menu-toggle"
+          id="menu-toggle"
+          aria-label="Menüyü aç"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero section" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.status">Yeni fırsatlara ve projelere açık</span>
+          </div>
+
+          <p class="hero-kicker mono" data-i18n="hero.greeting">Merhaba, ben</p>
+          <h1 class="hero-title" id="hero-title">
+            Berkay Bilgin<span class="accent-dot">.</span>
+          </h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            Backend Odaklı Bilgisayar Mühendisi
+          </p>
+          <p class="hero-description" data-i18n="hero.description">
+            İstinye Üniversitesi Bilgisayar Mühendisliği (İngilizce) mezunuyum. Python, Node.js (Express.js), PostgreSQL ve Django ile sağlam, ölçeklenebilir backend sistemleri ve pratik yazılım araçları geliştiriyorum.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span data-i18n="hero.ctaProjects">Projeleri İncele</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </a>
+
+            <a
+              href="assets/Berkay_Bilgin_CV.pdf"
+              download="Berkay_Bilgin_CV.pdf"
+              class="btn btn-secondary"
+              id="cv-download-btn"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-i18n="hero.ctaCv">CV İndir (PDF)</span>
+            </a>
+
+            <a href="#contact" class="btn btn-ghost" data-i18n="hero.ctaContact">
+              İletişime Geç
+            </a>
+          </div>
+
+          <div class="hero-socials">
+            <a
+              href="https://github.com/berkay516"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              aria-label="GitHub Profili"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.97 10.97 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.16v3.2c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path>
+              </svg>
+              <span>github.com/berkay516</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/berkay-bilgin-b6069a379"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              aria-label="LinkedIn Profili"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M4.98 3.5A2.5 2.5 0 0 0 2.5 6a2.5 2.5 0 0 0 2.48 2.5h.02A2.5 2.5 0 0 0 7.5 6a2.5 2.5 0 0 0-2.52-2.5zM2.8 9.8h4.4V21H2.8V9.8zm7 0h4.2v1.53h.06c.59-1.11 2.02-2.28 4.16-2.28 4.45 0 5.28 2.93 5.28 6.74V21h-4.4v-4.63c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44V21H9.8V9.8z"></path>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <span class="social-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span data-i18n="hero.location">İstanbul, Türkiye</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Engineering Profile Code Card -->
+        <aside class="hero-card reveal" aria-label="Geliştirici özet kartı">
+          <div class="code-window">
+            <div class="code-window-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <span class="window-filename mono">engineer.profile.json</span>
+              <span class="window-badge mono">UTF-8</span>
+            </div>
+
+            <pre class="code-body mono"><code><span class="tok-punc">{</span>
+  <span class="tok-key">"name"</span><span class="tok-punc">:</span> <span class="tok-str">"Berkay Bilgin"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"degree"</span><span class="tok-punc">:</span> <span class="tok-str" data-i18n="code.degree">"Bilgisayar Mühendisliği (İngilizce)"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"university"</span><span class="tok-punc">:</span> <span class="tok-str" data-i18n="code.university">"İstinye Üniversitesi"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"gpa"</span><span class="tok-punc">:</span> <span class="tok-num">3.23</span><span class="tok-punc">,</span>
+  <span class="tok-key">"focus"</span><span class="tok-punc">:</span> <span class="tok-str" data-i18n="code.focus">"Backend Development"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"core_stack"</span><span class="tok-punc">:</span> <span class="tok-punc">[</span>
+    <span class="tok-str">"Python"</span><span class="tok-punc">,</span>
+    <span class="tok-str">"Node.js / Express.js"</span><span class="tok-punc">,</span>
+    <span class="tok-str">"PostgreSQL"</span><span class="tok-punc">,</span>
+    <span class="tok-str">"Django"</span><span class="tok-punc">,</span>
+    <span class="tok-str">"JavaScript / C#"</span>
+  <span class="tok-punc">],</span>
+  <span class="tok-key">"languages"</span><span class="tok-punc">:</span> <span class="tok-punc">{</span>
+    <span class="tok-key">"tr"</span><span class="tok-punc">:</span> <span class="tok-str" data-i18n="code.tr">"Anadil"</span><span class="tok-punc">,</span>
+    <span class="tok-key">"en"</span><span class="tok-punc">:</span> <span class="tok-str">"B2 (YDS: 66.25)"</span>
+  <span class="tok-punc">},</span>
+  <span class="tok-key">"location"</span><span class="tok-punc">:</span> <span class="tok-str" data-i18n="code.location">"İstanbul, Türkiye"</span>
+<span class="tok-punc">}</span></code></pre>
+
+            <div class="code-window-footer mono">
+              <span class="footer-status">
+                <span class="pulse-mini" aria-hidden="true"></span>
+                <span data-i18n="code.ready">Üretime hazır</span>
+              </span>
+              <span>github.com/berkay516</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow mono" data-i18n="about.eyebrow">01 / Hakkımda</span>
+          <h2 class="section-title" id="about-title" data-i18n="about.title">
+            Mühendislik Yaklaşımım
+          </h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy card reveal">
+            <p data-i18n="about.p1">
+              Bilgisayar Mühendisliği (İngilizce) mezunuyum. Başta Python olmak üzere JavaScript, C# ve giriş seviyesinde Java dilleriyle çalışıyorum. Özellikle web geliştirme alanında Express.js (Node.js), PostgreSQL ve Django ile geliştirdiğim projeler sayesinde backend mimarileri, kimlik doğrulama ve veri yönetimi konularında güçlü bir pratik temele sahibim.
+            </p>
+            <p data-i18n="about.p2">
+              Ağırlıklı olarak backend tarafına odaklansam da HTML, CSS, React ve Bootstrap gibi frontend teknolojilerine de hakimim; bu sayede bir uygulamanın hem sunucu mantığını hem de kullanıcı arayüzünü uçtan uca kurgulayabiliyorum. Teknolojiye yakından ilgi duyuyor, yeni araçlara hızla uyum sağlıyor ve özellikle uygulayarak öğrenmeyi seviyorum.
+            </p>
+          </div>
+
+          <div class="highlights-grid reveal">
+            <div class="metric-card card">
+              <span class="metric-value mono">3.23</span>
+              <span class="metric-label" data-i18n="about.m1Label">Mezuniyet GPA</span>
+              <span class="metric-sub" data-i18n="about.m1Sub">İstinye Üniversitesi (İng.)</span>
+            </div>
+
+            <div class="metric-card card">
+              <span class="metric-value mono">14+</span>
+              <span class="metric-label" data-i18n="about.m2Label">Açık GitHub Reposu</span>
+              <span class="metric-sub" data-i18n="about.m2Sub">Python, Node.js, Django, AI</span>
+            </div>
+
+            <div class="metric-card card">
+              <span class="metric-value mono">B2</span>
+              <span class="metric-label" data-i18n="about.m3Label">İngilizce Seviyesi</span>
+              <span class="metric-sub" data-i18n="about.m3Sub">YDS Puanı: 66.25 · %100 İng. Bölüm</span>
+            </div>
+
+            <div class="metric-card card">
+              <span class="metric-value mono">Backend</span>
+              <span class="metric-label" data-i18n="about.m4Label">Ana Odak Alanı</span>
+              <span class="metric-sub" data-i18n="about.m4Sub">API, Veritabanı, Otomasyon &amp; AI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow mono" data-i18n="skills.eyebrow">02 / Yetenekler</span>
+          <h2 class="section-title" id="skills-title" data-i18n="skills.title">
+            Teknik Yetkinlikler
+          </h2>
+          <p class="section-subtitle" data-i18n="skills.subtitle">
+            CV'mdeki yetkinlik seviyeleri ile GitHub projelerimde aktif olarak kullandığım teknolojiler.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Category 1: Programming Languages -->
+          <article class="skill-card card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <h3 data-i18n="skills.cat1">Programlama Dilleri</h3>
+            </div>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <span class="skill-name">Python</span>
+                <span class="level-badge level-strong" data-i18n="levels.upperInt">Orta-Üst</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-name">JavaScript (ES6+)</span>
+                <span class="level-badge level-mid" data-i18n="levels.int">Orta</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-name">C#</span>
+                <span class="level-badge level-mid" data-i18n="levels.int">Orta</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-name">Java</span>
+                <span class="level-badge level-entry" data-i18n="levels.beginner">Giriş</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Category 2: Backend & Databases -->
+          <article class="skill-card card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="skills.cat2">Backend &amp; Veritabanı</h3>
+            </div>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <span class="skill-name">Node.js &amp; Express.js</span>
+                <span class="level-badge level-mid" data-i18n="levels.int">Orta</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-name">Django</span>
+                <span class="level-badge level-lowmid" data-i18n="levels.entryInt">Giriş-Orta</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-name">PostgreSQL (pg)</span>
+                <span class="level-badge level-tag" data-i18n="levels.project">Proje Deneyimi</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-name">Passport.js, bcrypt &amp; Sessions</span>
+                <span class="level-badge level-tag" data-i18n="levels.auth">Kimlik Doğrulama</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-name">EJS (Server-Side Templates)</span>
+                <span class="level-badge level-tag" data-i18n="levels.project">Proje Deneyimi</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Category 3: Frontend & UI -->
+          <article class="skill-card card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                  <line x1="9" y1="10" x2="9" y2="20"></line>
+                </svg>
+              </div>
+              <h3 data-i18n="skills.cat3">Frontend &amp; Arayüz</h3>
+            </div>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <span class="skill-name">Bootstrap</span>
+                <span class="level-badge level-mid" data-i18n="levels.int">Orta</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-name">HTML5 &amp; CSS3</span>
+                <span class="level-badge level-mid" data-i18n="levels.foundational">Temel-Orta</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-name">React</span>
+                <span class="level-badge level-entry" data-i18n="levels.basic">Temel</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-name">jQuery</span>
+                <span class="level-badge level-tag" data-i18n="levels.project">Proje Deneyimi</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-name">Tkinter (Python Desktop GUI)</span>
+                <span class="level-badge level-tag" data-i18n="levels.project">Proje Deneyimi</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Category 4: AI, Tooling & Languages -->
+          <article class="skill-card card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"></path>
+                  <path d="M6 10v1a6 6 0 0 0 12 0v-1"></path>
+                  <line x1="12" y1="17" x2="12" y2="22"></line>
+                  <line x1="8" y1="22" x2="16" y2="22"></line>
+                </svg>
+              </div>
+              <h3 data-i18n="skills.cat4">Yapay Zeka, Araçlar &amp; Dil</h3>
+            </div>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <span class="skill-name">scikit-learn (TF-IDF, Logistic Reg.)</span>
+                <span class="level-badge level-tag" data-i18n="levels.capstone">Bitirme Projesi</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-name">Pandas, NumPy &amp; Requests</span>
+                <span class="level-badge level-tag" data-i18n="levels.pythonEco">Python Ekosistemi</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-name">Multithreading &amp; Web Crawling</span>
+                <span class="level-badge level-tag" data-i18n="levels.project">Proje Deneyimi</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-name">Git &amp; GitHub</span>
+                <span class="level-badge level-mid" data-i18n="levels.active">Aktif Kullanım</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-name" data-i18n="skills.english">İngilizce (YDS: 66.25)</span>
+                <span class="level-badge level-strong">B2</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-header projects-header reveal">
+          <div>
+            <span class="section-eyebrow mono" data-i18n="projects.eyebrow">03 / Projeler</span>
+            <h2 class="section-title" id="projects-title" data-i18n="projects.title">
+              Öne Çıkan Projeler
+            </h2>
+            <p class="section-subtitle" data-i18n="projects.subtitle">
+              Backend web uygulamaları, yapay zeka tabanlı bitirme projesi ve Python otomasyon araçları.
+            </p>
+          </div>
+
+          <div class="filter-group" role="tablist" aria-label="Proje kategorileri">
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true" data-i18n="projects.filterAll">
+              Tümü (6)
+            </button>
+            <button type="button" class="filter-btn" data-filter="backend-web" role="tab" aria-selected="false" data-i18n="projects.filterBackend">
+              Backend &amp; Web
+            </button>
+            <button type="button" class="filter-btn" data-filter="python-ai" role="tab" aria-selected="false" data-i18n="projects.filterPython">
+              Python &amp; AI
+            </button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Project 1: AI Spam Detector (Capstone) -->
+          <article class="project-card card is-featured reveal" data-category="python-ai">
+            <div class="project-top">
+              <div class="project-badges">
+                <span class="badge badge-accent" data-i18n="projects.capstoneBadge">Bitirme Projesi</span>
+                <span class="badge badge-muted mono">Python &amp; AI</span>
+              </div>
+              <a
+                href="https://github.com/berkay516/AI-based-Mail-Spam-Detector-Tool"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="repo-icon-link"
+                aria-label="AI-based-Mail-Spam-Detector-Tool GitHub Deposu"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+            <h3 class="project-title" data-i18n="projects.p1Title">
+              AI Tabanlı Spam Mail Kontrol Yazılımı
+            </h3>
+            <p class="project-desc" data-i18n="projects.p1Desc">
+              E-posta dosyalarını ayrıştıran, TF-IDF ve Logistic Regression modeliyle spam olasılığını analiz eden ve sonuçları masaüstü arayüzde sunan yapay zeka destekli bitirme projesi.
+            </p>
+            <ul class="tech-tags mono">
+              <li>Python</li>
+              <li>scikit-learn</li>
+              <li>TF-IDF</li>
+              <li>Pandas</li>
+              <li>Tkinter</li>
+            </ul>
+            <div class="project-footer">
+              <a
+                href="https://github.com/berkay516/AI-based-Mail-Spam-Detector-Tool"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+              >
+                <span data-i18n="projects.viewCode">GitHub'da İncele</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 2: Passport-Local Based Tweet App -->
+          <article class="project-card card reveal" data-category="backend-web">
+            <div class="project-top">
+              <div class="project-badges">
+                <span class="badge badge-muted mono">Backend &amp; Web</span>
+              </div>
+              <a
+                href="https://github.com/berkay516/Passport-Local-Based-Tweet-App"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="repo-icon-link"
+                aria-label="Passport-Local-Based-Tweet-App GitHub Deposu"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+            <h3 class="project-title" data-i18n="projects.p2Title">
+              Passport.js &amp; PostgreSQL Tweet Uygulaması
+            </h3>
+            <p class="project-desc" data-i18n="projects.p2Desc">
+              Express.js, PostgreSQL ve Passport-Local kimlik doğrulama akışı üzerine kurulu; bcrypt parola özetleme ve oturum (session) yönetimi içeren sunucu taraflı mikroblog uygulaması.
+            </p>
+            <ul class="tech-tags mono">
+              <li>Node.js</li>
+              <li>Express 5</li>
+              <li>PostgreSQL</li>
+              <li>Passport.js</li>
+              <li>bcrypt</li>
+              <li>EJS</li>
+            </ul>
+            <div class="project-footer">
+              <a
+                href="https://github.com/berkay516/Passport-Local-Based-Tweet-App"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+              >
+                <span data-i18n="projects.viewCode">GitHub'da İncele</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 3: Django Starter Tweet App -->
+          <article class="project-card card reveal" data-category="backend-web">
+            <div class="project-top">
+              <div class="project-badges">
+                <span class="badge badge-muted mono">Backend &amp; Web</span>
+              </div>
+              <a
+                href="https://github.com/berkay516/Django-Starter-Tweet-App"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="repo-icon-link"
+                aria-label="Django-Starter-Tweet-App GitHub Deposu"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+            <h3 class="project-title" data-i18n="projects.p3Title">
+              Django Tabanlı Tweet Uygulaması
+            </h3>
+            <p class="project-desc" data-i18n="projects.p3Desc">
+              Django'nun MVT mimarisi ve veritabanı modelleri kullanılarak geliştirilmiş; içerik paylaşımı ve veritabanı işlemlerini yöneten Python tabanlı web uygulaması.
+            </p>
+            <ul class="tech-tags mono">
+              <li>Python</li>
+              <li>Django</li>
+              <li>ORM</li>
+              <li>Database</li>
+            </ul>
+            <div class="project-footer">
+              <a
+                href="https://github.com/berkay516/Django-Starter-Tweet-App"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+              >
+                <span data-i18n="projects.viewCode">GitHub'da İncele</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 4: Subdomain Concurrent Checker -->
+          <article class="project-card card reveal" data-category="python-ai">
+            <div class="project-top">
+              <div class="project-badges">
+                <span class="badge badge-muted mono">Python &amp; AI</span>
+              </div>
+              <a
+                href="https://github.com/berkay516/Subdomain-Concurrent-Checker"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="repo-icon-link"
+                aria-label="Subdomain-Concurrent-Checker GitHub Deposu"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+            <h3 class="project-title" data-i18n="projects.p4Title">
+              Eşzamanlı Subdomain Tarayıcı
+            </h3>
+            <p class="project-desc" data-i18n="projects.p4Desc">
+              Python'un ThreadPoolExecutor ve Lock yapılarını kullanarak çoklu iş parçacığı (multithreading) ile alt alan adlarının erişilebilirliğini paralel kontrol eden komut satırı aracı.
+            </p>
+            <ul class="tech-tags mono">
+              <li>Python</li>
+              <li>ThreadPoolExecutor</li>
+              <li>Concurrency</li>
+              <li>Requests</li>
+            </ul>
+            <div class="project-footer">
+              <a
+                href="https://github.com/berkay516/Subdomain-Concurrent-Checker"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+              >
+                <span data-i18n="projects.viewCode">GitHub'da İncele</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 5: User Content App -->
+          <article class="project-card card reveal" data-category="backend-web">
+            <div class="project-top">
+              <div class="project-badges">
+                <span class="badge badge-muted mono">Backend &amp; Web</span>
+              </div>
+              <a
+                href="https://github.com/berkay516/User-Content-App"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="repo-icon-link"
+                aria-label="User-Content-App GitHub Deposu"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+            <h3 class="project-title" data-i18n="projects.p5Title">
+              EJS / Express İçerik Yönetim Uygulaması
+            </h3>
+            <p class="project-desc" data-i18n="projects.p5Desc">
+              Node.js, Express 5 ve EJS şablon motoru ile geliştirilmiş; kullanıcıların dinamik olarak içerik oluşturup silebildiği sunucu taraflı web uygulaması.
+            </p>
+            <ul class="tech-tags mono">
+              <li>Node.js</li>
+              <li>Express.js</li>
+              <li>EJS</li>
+              <li>JavaScript</li>
+            </ul>
+            <div class="project-footer">
+              <a
+                href="https://github.com/berkay516/User-Content-App"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+              >
+                <span data-i18n="projects.viewCode">GitHub'da İncele</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 6: Web Crawler with Python -->
+          <article class="project-card card reveal" data-category="python-ai">
+            <div class="project-top">
+              <div class="project-badges">
+                <span class="badge badge-muted mono">Python &amp; AI</span>
+              </div>
+              <a
+                href="https://github.com/berkay516/Web-Crawler-with-Python"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="repo-icon-link"
+                aria-label="Web-Crawler-with-Python GitHub Deposu"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+            <h3 class="project-title" data-i18n="projects.p6Title">
+              Python Web Crawler
+            </h3>
+            <p class="project-desc" data-i18n="projects.p6Desc">
+              Hedef web sayfalarındaki bağlantıları ve sayfa yapılarını otomatik olarak tarayıp toplayan Python tabanlı web crawler uygulaması.
+            </p>
+            <ul class="tech-tags mono">
+              <li>Python</li>
+              <li>Web Crawling</li>
+              <li>HTTP</li>
+              <li>Automation</li>
+            </ul>
+            <div class="project-footer">
+              <a
+                href="https://github.com/berkay516/Web-Crawler-with-Python"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+              >
+                <span data-i18n="projects.viewCode">GitHub'da İncele</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="projects-more reveal">
+          <a
+            href="https://github.com/berkay516?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.97 10.97 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.16v3.2c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path>
+            </svg>
+            <span data-i18n="projects.moreGithub">GitHub'da Tümünü Gör (14 Repo)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education, Experience & Certificates Section -->
+    <section class="section" id="background" aria-labelledby="background-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow mono" data-i18n="background.eyebrow">04 / Özgeçmiş</span>
+          <h2 class="section-title" id="background-title" data-i18n="background.title">
+            Eğitim, Deneyim &amp; Sertifikalar
+          </h2>
+        </div>
+
+        <div class="background-grid">
+          <!-- Education Column -->
+          <div class="timeline-col reveal">
+            <h3 class="column-heading">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+              <span data-i18n="background.eduHeading">Eğitim</span>
+            </h3>
+
+            <ol class="timeline">
+              <li class="timeline-item card">
+                <span class="timeline-date mono" data-i18n="background.uniDate">
+                  08/2019 (Hazırlık dahil) – 07/2025
+                </span>
+                <h4 class="timeline-title" data-i18n="background.uniName">
+                  İstinye Üniversitesi
+                </h4>
+                <p class="timeline-sub" data-i18n="background.uniDept">
+                  Bilgisayar Mühendisliği (İngilizce)
+                </p>
+                <div class="timeline-meta">
+                  <span class="badge badge-accent mono">GPA: 3.23 / 4.00</span>
+                </div>
+              </li>
+
+              <li class="timeline-item card">
+                <span class="timeline-date mono">09/2014 – 06/2018</span>
+                <h4 class="timeline-title" data-i18n="background.hsName">
+                  Şair Abay Konanbay Anadolu Lisesi
+                </h4>
+                <p class="timeline-sub" data-i18n="background.hsDept">
+                  Anadolu Lisesi Diploması
+                </p>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Experience & Certificates Column -->
+          <div class="timeline-col reveal">
+            <h3 class="column-heading">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+              <span data-i18n="background.expHeading">Çalışma Geçmişi</span>
+            </h3>
+
+            <ol class="timeline">
+              <li class="timeline-item card">
+                <span class="timeline-date mono" data-i18n="background.internDate">
+                  Temmuz 2023 – Ağustos 2023
+                </span>
+                <h4 class="timeline-title" data-i18n="background.internRole">
+                  IT Stajyer
+                </h4>
+                <p class="timeline-sub">AL-KOR Makina</p>
+              </li>
+            </ol>
+
+            <!-- LinkedIn Certificates Card -->
+            <div class="cert-card card">
+              <div class="cert-card-head">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="6"></circle>
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="cert-title" data-i18n="background.certTitle">Sertifikalar</h4>
+                  <p class="cert-sub" data-i18n="background.certDesc">
+                    Güncel sertifikalarım ve eğitim belgelerim LinkedIn profilimde listelenmektedir.
+                  </p>
+                </div>
+              </div>
+              <a
+                href="https://www.linkedin.com/in/berkay-bilgin-b6069a379"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary cert-btn"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M4.98 3.5A2.5 2.5 0 0 0 2.5 6a2.5 2.5 0 0 0 2.48 2.5h.02A2.5 2.5 0 0 0 7.5 6a2.5 2.5 0 0 0-2.52-2.5zM2.8 9.8h4.4V21H2.8V9.8zm7 0h4.2v1.53h.06c.59-1.11 2.02-2.28 4.16-2.28 4.45 0 5.28 2.93 5.28 6.74V21h-4.4v-4.63c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44V21H9.8V9.8z"></path>
+                </svg>
+                <span data-i18n="background.certCta">LinkedIn'de Sertifikaları Gör</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel card reveal">
+          <div class="contact-intro">
+            <span class="section-eyebrow mono" data-i18n="contact.eyebrow">05 / İletişim</span>
+            <h2 class="section-title" id="contact-title" data-i18n="contact.title">
+              Birlikte Çalışalım
+            </h2>
+            <p class="contact-text" data-i18n="contact.description">
+              Backend geliştirme pozisyonları, yazılım mühendisliği fırsatları veya teknik projeler için bana doğrudan e-posta veya LinkedIn üzerinden ulaşabilirsiniz.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <!-- Email Card with 1-Click Copy -->
+            <div class="contact-card contact-card-email">
+              <div class="contact-card-top">
+                <span class="contact-label mono" data-i18n="contact.emailLabel">E-posta</span>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  id="copy-email-btn"
+                  data-email="berkay.bilgin516@gmail.com"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span data-i18n="contact.copy">Kopyala</span>
+                </button>
+              </div>
+              <a href="mailto:berkay.bilgin516@gmail.com" class="contact-value mono">
+                berkay.bilgin516@gmail.com
+              </a>
+            </div>
+
+            <!-- LinkedIn Card -->
+            <a
+              href="https://www.linkedin.com/in/berkay-bilgin-b6069a379"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card contact-card-link"
+            >
+              <span class="contact-label mono">LinkedIn</span>
+              <span class="contact-value">in/berkay-bilgin-b6069a379</span>
+              <span class="contact-arrow" aria-hidden="true">&nearr;</span>
+            </a>
+
+            <!-- GitHub Card -->
+            <a
+              href="https://github.com/berkay516"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card contact-card-link"
+            >
+              <span class="contact-label mono">GitHub</span>
+              <span class="contact-value">github.com/berkay516</span>
+              <span class="contact-arrow" aria-hidden="true">&nearr;</span>
+            </a>
+
+            <!-- Location Card -->
+            <div class="contact-card contact-card-location">
+              <span class="contact-label mono" data-i18n="contact.locationLabel">Konum</span>
+              <span class="contact-value" data-i18n="contact.locationValue">İstanbul, Türkiye</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        &copy; <span id="current-year">2026</span> Berkay Bilgin.
+        <span data-i18n="footer.rights">Tüm hakları saklıdır.</span>
+      </p>
+      <a href="#top" class="back-to-top mono" data-i18n="footer.top">Yukarı dön &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
